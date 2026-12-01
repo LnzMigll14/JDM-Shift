@@ -63,7 +63,7 @@ export function SiteHeader() {
         {/* Ghost button: transparent with a border that brightens on hover. */}
         <Link
           href="/sign-in"
-          className={`inline-flex min-h-11 items-center rounded-field border border-ghost-edge px-[18px] text-[15px] font-medium transition-[border-color,transform] ${quickTransition} hover:border-headlight-white background active:scale-[0.97] ${focusRing}`}
+          className={`inline-flex min-h-11 items-center rounded-field border border-ghost-edge px-[18px] text-[15px] font-medium transition-[border-color,transform] ${quickTransition} hover:border-headlight-white active:scale-[0.97] ${focusRing}`}
         >
           Sign in
         </Link>

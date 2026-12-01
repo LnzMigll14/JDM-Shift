@@ -24,3 +24,4 @@ coverage/
 
 # Impeccable: keep config.json, design.json, surfaces/; ignore machine-local and runtime files
 .impeccable/config.local.json
+.impeccable/hook.cache.json
