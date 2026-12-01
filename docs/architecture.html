@@ -1,0 +1,471 @@
+<title>JDM Shift Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+JP:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (max 1080px) of numbered-free sections; diagrams break out to full column width and scroll sideways on phones. */
+:root{
+  --bg:#0B0B0C; --bay:#0F0F11; --panel:#141416; --line:#26262A; --line2:#3A3A40;
+  --fg:#F4F4F2; --body:#C9C9CE; --muted:#A6A6AD;
+  --accent:#F4C430; --on-accent:#0B0B0C;
+  --red-bg:#2A1416; --red-edge:#7A2E33; --red-fg:#FFC2C6;
+  --display:Archivo, sans-serif;
+  --text:Archivo, 'IBM Plex Sans JP', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', 'IBM Plex Sans JP', monospace;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--on-accent)}
+a{color:var(--fg);text-decoration-color:var(--line2);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{padding-block:56px 40px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand span{font:900 18px/1 var(--display);font-stretch:125%;display:inline-block;transform:skewX(-8deg)}
+h1{margin:0;font:800 clamp(34px,4.6vw,58px)/1 var(--display);font-stretch:125%;text-transform:uppercase;text-wrap:balance}
+.lede{margin:0;max-width:66ch;font-size:18px;color:var(--body)}
+.status{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 13px/1.4 var(--mono);color:var(--muted)}
+.status b{color:var(--fg);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:600 12px/1.4 var(--text)}
+.pill.now{background:var(--accent);color:var(--on-accent)}
+.pill.later{border:1px dashed #6A6A72;color:var(--fg)}
+.pill.open{background:var(--red-bg);border:1px solid var(--red-edge);color:var(--red-fg)}
+.pill.done{border:1px solid var(--line2);color:var(--body)}
+nav.toc{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:rgba(11,11,12,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+nav.toc .wrap{display:flex;gap:4px 22px;flex-wrap:wrap;padding-block:12px;font-size:14px;font-weight:500}
+nav.toc a{text-decoration:none;color:var(--body);padding-block:6px}
+nav.toc a:hover{color:var(--accent)}
+section{border-bottom:1px solid var(--line)}
+section .wrap{padding-block:72px;display:flex;flex-direction:column;gap:24px}
+h2{margin:0;font:700 clamp(24px,2.8vw,34px)/1 var(--display);font-stretch:125%;text-transform:uppercase;text-wrap:balance}
+h3{margin:0;font:600 18px/1.35 var(--text)}
+p{margin:0;max-width:68ch;color:var(--body)}
+p strong{color:var(--fg);font-weight:600}
+ul.plain{margin:0;padding-left:20px;color:var(--body);display:flex;flex-direction:column;gap:6px;max-width:72ch}
+ul.plain li::marker{color:var(--accent)}
+code,.mono{font:500 .88em var(--mono);color:var(--fg)}
+figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.diagram{overflow-x:auto;background:var(--bay);border:1px solid var(--line);border-radius:18px;padding:20px}
+.diagram svg{display:block;width:100%;min-width:980px;height:auto;color:var(--fg)}
+figcaption{font-size:14px;color:var(--muted);max-width:72ch}
+/* SVG vocabulary */
+.box{fill:var(--panel);stroke:var(--line2);stroke-width:1.2}
+.box.acc{stroke:var(--accent);stroke-width:1.6}
+.box.dash{fill:none;stroke-dasharray:5 4}
+.box.group{fill:none;stroke:var(--line);stroke-width:1}
+.t{fill:var(--fg);font:600 13px var(--text)}
+.ts{fill:var(--muted);font:400 11.5px var(--text)}
+.tm{fill:var(--muted);font:500 11px var(--mono)}
+.tl{fill:var(--body);font:500 11px var(--mono)}
+.tacc{fill:var(--accent)}
+.edge{stroke:var(--muted);stroke-width:1.3;fill:none}
+.edge.acc{stroke:var(--accent)}
+.edge.dash{stroke-dasharray:4 4}
+.badge-ok{fill:var(--accent)}
+.badge-red{fill:var(--red-bg);stroke:var(--red-edge)}
+.badge-dash{fill:none;stroke:#6A6A72;stroke-dasharray:4 3}
+/* tables */
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;background:var(--panel);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td{color:var(--body)}
+td:first-child{color:var(--fg);font-weight:500}
+td code{white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p,.card li{font-size:15px}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.phase.current{border-color:var(--accent)}
+.phase h3{font:700 18px/1.1 var(--display);font-stretch:125%;text-transform:uppercase}
+.phase ul{margin:0;padding-left:18px;color:var(--body);font-size:14px;display:flex;flex-direction:column;gap:6px}
+pre{margin:0;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;font:500 13px/1.65 var(--mono);color:var(--body)}
+pre b{color:var(--accent);font-weight:500}
+footer .wrap{padding-block:40px 56px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+@media (prefers-reduced-motion:no-preference){a,nav.toc a{transition:color 160ms ease,text-decoration-color 160ms ease}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M12 12v40M32 12v40M52 12v40M12 32h40"/><circle cx="52" cy="12" r="9" fill="#F4C430" stroke="#0B0B0C" stroke-width="3"/></svg>
+      <span>JDM SHIFT</span>
+    </div>
+    <h1>System architecture</h1>
+    <p class="lede">How the JDM Shift marketplace fits together once it's built: who uses it, what runs where, how an import verdict and a landed cost are worked out, what data it keeps, and the order to build it in. Nothing here is built yet; the project is in design and prototype.</p>
+    <div class="status">
+      <span><span class="pill now">Now</span> Phase 0 · design &amp; prototype</span>
+      <span><b>In the repo:</b> PRODUCT.md · DESIGN.md · brand/ · design canvas</span>
+      <span><span class="pill later">Dashed</span> = later or undecided</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#system">System map</a>
+    <a href="#verdict">Verdict &amp; cost engine</a>
+    <a href="#data">Data model</a>
+    <a href="#lifecycle">Listing lifecycle</a>
+    <a href="#routes">Pages &amp; routes</a>
+    <a href="#stack">Stack</a>
+    <a href="#crosscut">Cross-cutting</a>
+    <a href="#decisions">Open decisions</a>
+    <a href="#phases">Phases</a>
+    <a href="#repo">Repo layout</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="system">
+  <div class="wrap">
+    <h2>System map</h2>
+    <p>One Next.js app serves all three kinds of people: buyers, sellers and JDM Shift's own moderators. Pages render on the server so listing pages are fast and searchable; anything that changes data goes through server actions, which are the only code that talks to the database, storage and outside services. The two yellow modules are what make JDM Shift different from a plain classifieds site.</p>
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 1000 560" role="img" aria-label="Buyers, sellers and admins use one Next.js app. Its pages call server actions with six modules, including the eligibility engine and cost estimator. Server actions read and write Postgres, object storage, the auth provider and email; scheduled jobs pull daily exchange rates. Search index, payments and shipping quotes are later or undecided.">
+          <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A6A6AD"/></marker></defs>
+          <!-- actors -->
+          <rect class="box" x="190" y="20" width="160" height="50" rx="25"/><text class="t" x="270" y="50" text-anchor="middle">Buyers</text>
+          <rect class="box" x="420" y="20" width="160" height="50" rx="25"/><text class="t" x="500" y="50" text-anchor="middle">Sellers</text>
+          <rect class="box" x="650" y="20" width="160" height="50" rx="25"/><text class="t" x="730" y="50" text-anchor="middle">Moderators</text>
+          <line class="edge" x1="270" y1="70" x2="270" y2="118" marker-end="url(#m1)"/><text class="tl" x="278" y="99">browse, ask</text>
+          <line class="edge" x1="500" y1="70" x2="500" y2="118" marker-end="url(#m1)"/><text class="tl" x="508" y="99">list, reply</text>
+          <line class="edge" x1="730" y1="70" x2="730" y2="118" marker-end="url(#m1)"/><text class="tl" x="738" y="99">review, remove</text>
+          <!-- pages -->
+          <rect class="box" x="140" y="120" width="720" height="70" rx="14"/>
+          <text class="t" x="160" y="148">Pages · Next.js on Vercel</text>
+          <text class="ts" x="160" y="172">Home · Browse · Car detail · Import guides · Inbox · Saved · Seller dashboard · Admin</text>
+          <line class="edge" x1="500" y1="190" x2="500" y2="228" marker-end="url(#m1)"/><text class="tl" x="508" y="214">calls</text>
+          <!-- server -->
+          <rect class="box" x="140" y="230" width="720" height="120" rx="14"/>
+          <text class="t" x="160" y="256">Server actions &amp; API routes</text>
+          <rect class="box" x="156" y="276" width="108" height="50" rx="10"/><text class="t" x="210" y="306" text-anchor="middle">Listings</text>
+          <rect class="box" x="274" y="276" width="108" height="50" rx="10"/><text class="t" x="328" y="306" text-anchor="middle">Inquiries</text>
+          <rect class="box" x="392" y="276" width="108" height="50" rx="10"/><text class="t" x="446" y="306" text-anchor="middle">Accounts</text>
+          <rect class="box acc" x="510" y="276" width="108" height="50" rx="10"/><text class="t tacc" x="564" y="298" text-anchor="middle">Eligibility</text><text class="t tacc" x="564" y="315" text-anchor="middle">engine</text>
+          <rect class="box acc" x="628" y="276" width="108" height="50" rx="10"/><text class="t tacc" x="682" y="298" text-anchor="middle">Cost</text><text class="t tacc" x="682" y="315" text-anchor="middle">estimator</text>
+          <rect class="box" x="746" y="276" width="98" height="50" rx="10"/><text class="t" x="795" y="298" text-anchor="middle">Verify &amp;</text><text class="t" x="795" y="315" text-anchor="middle">moderate</text>
+          <!-- down edges -->
+          <line class="edge" x1="220" y1="350" x2="220" y2="398" marker-end="url(#m1)"/><text class="tl" x="228" y="380">read / write</text>
+          <line class="edge" x1="400" y1="350" x2="400" y2="398" marker-end="url(#m1)"/><text class="tl" x="408" y="380">photos</text>
+          <line class="edge" x1="600" y1="350" x2="600" y2="398" marker-end="url(#m1)"/><text class="tl" x="608" y="380">sessions</text>
+          <line class="edge" x1="780" y1="350" x2="780" y2="398" marker-end="url(#m1)"/><text class="tl" x="788" y="380">notices</text>
+          <!-- data -->
+          <text class="tm" x="140" y="394">DATA</text>
+          <rect class="box" x="140" y="400" width="160" height="60" rx="12"/><text class="t" x="156" y="425">Postgres</text><text class="ts" x="156" y="445">row-level security</text>
+          <rect class="box" x="320" y="400" width="160" height="60" rx="12"/><text class="t" x="336" y="425">Storage + image CDN</text><text class="ts" x="336" y="445">photos, auction sheets</text>
+          <rect class="box dash" x="140" y="476" width="160" height="60" rx="12"/><text class="t" x="156" y="501">Search index</text><text class="ts" x="156" y="521">later, when inventory grows</text>
+          <rect class="box" x="320" y="476" width="160" height="60" rx="12"/><text class="t" x="336" y="501">Scheduled jobs</text><text class="ts" x="336" y="521">rates, expiry, alerts</text>
+          <!-- external -->
+          <text class="tm" x="520" y="394">EXTERNAL SERVICES</text>
+          <rect class="box" x="520" y="400" width="160" height="60" rx="12"/><text class="t" x="536" y="425">Auth provider</text><text class="ts" x="536" y="445">email link, Google</text>
+          <rect class="box" x="700" y="400" width="160" height="60" rx="12"/><text class="t" x="716" y="425">Email</text><text class="ts" x="716" y="445">new inquiry, replies</text>
+          <rect class="box" x="520" y="476" width="160" height="60" rx="12"/><text class="t" x="536" y="501">Exchange rates API</text><text class="ts" x="536" y="521">JPY to buyer currency</text>
+          <rect class="box dash" x="700" y="476" width="160" height="60" rx="12"/><text class="t" x="716" y="501">Payments · ID checks</text><text class="ts" x="716" y="521">shipping · undecided</text>
+          <line class="edge" x1="480" y1="506" x2="518" y2="506" marker-end="url(#m1)"/><text class="tl" x="484" y="498">daily</text>
+        </svg>
+      </div>
+      <figcaption>One app, one database. The dashed boxes are added only when a decision or growth calls for them; nothing else in the picture has to move when they arrive.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="verdict">
+  <div class="wrap">
+    <h2>Verdict &amp; cost engine</h2>
+    <p>The "can it come home?" answer is a <strong>pure function</strong>: give it a car's facts, one country's rules and today's date, and it returns a verdict, a plain-English reason and the source it relied on. No database calls inside, so it's cheap to run on every card and easy to test against known cases. The rules themselves live in the database, each with a source link and a "last reviewed" date, so a rule change is an edit, not a deploy.</p>
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 1000 400" role="img" aria-label="Listing facts, the destination's rules and today's date go into the eligibility engine, which returns one of four verdicts with a reason and source. Below, the cost estimator adds the price in yen, seller export fees, a shipping lane estimate and duty and tax, then converts with the daily exchange rate into a landed estimate.">
+          <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A6A6AD"/></marker><marker id="m2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F4C430"/></marker></defs>
+          <rect class="box" x="20" y="20" width="230" height="72" rx="12"/><text class="t" x="36" y="44">Listing facts</text><text class="tm" x="36" y="64">year · month · steering</text><text class="tm" x="36" y="80">chassis code · engine</text>
+          <rect class="box" x="20" y="108" width="230" height="88" rx="12"/><text class="t" x="36" y="132">Destination rules</text><text class="tm" x="36" y="152">age limit · RHD allowed?</text><text class="tm" x="36" y="168">approval needed?</text><text class="tm" x="36" y="184">source · reviewed on</text>
+          <rect class="box" x="20" y="212" width="230" height="44" rx="12"/><text class="t" x="36" y="240">Today's date</text>
+          <line class="edge" x1="250" y1="56" x2="328" y2="120" marker-end="url(#m2)"/>
+          <line class="edge" x1="250" y1="152" x2="328" y2="146" marker-end="url(#m2)"/>
+          <line class="edge" x1="250" y1="234" x2="328" y2="172" marker-end="url(#m2)"/>
+          <rect class="box acc" x="330" y="96" width="200" height="100" rx="14"/><text class="t tacc" x="430" y="138" text-anchor="middle">Eligibility engine</text><text class="ts" x="430" y="160" text-anchor="middle">pure function, no I/O</text>
+          <line class="edge acc" x1="530" y1="146" x2="598" y2="146" marker-end="url(#m2a)"/><text class="tl" x="538" y="138">verdict</text>
+          <rect class="box" x="600" y="40" width="380" height="212" rx="14"/>
+          <rect class="badge-ok" x="620" y="62" width="104" height="26" rx="13"/><text x="672" y="80" text-anchor="middle" style="fill:#0B0B0C;font:600 12px Archivo,sans-serif">Can import</text>
+          <text class="ts" x="740" y="80">rule met today</text>
+          <rect class="badge-dash" x="620" y="100" width="104" height="26" rx="13"/><text class="t" x="672" y="118" text-anchor="middle" style="font-size:12px">Check first</text>
+          <text class="ts" x="740" y="118">allowed with an approval</text>
+          <rect class="badge-dash" x="620" y="138" width="104" height="26" rx="13"/><text class="t" x="672" y="156" text-anchor="middle" style="font-size:12px">From 2027</text>
+          <text class="ts" x="740" y="156">not yet old enough</text>
+          <rect class="badge-red" x="620" y="176" width="104" height="26" rx="13"/><text x="672" y="194" text-anchor="middle" style="fill:#FFC2C6;font:600 12px Archivo,sans-serif">Can't import</text>
+          <text class="ts" x="740" y="194">blocked, e.g. RHD ban</text>
+          <text class="tm" x="620" y="232">+ reason in plain English + source link</text>
+          <!-- cost row -->
+          <text class="tm" x="20" y="300">COST ESTIMATOR</text>
+          <rect class="box" x="20" y="310" width="140" height="60" rx="12"/><text class="t" x="90" y="336" text-anchor="middle">Price</text><text class="tm" x="90" y="354" text-anchor="middle">¥ from listing</text>
+          <text class="t" x="174" y="345" text-anchor="middle">+</text>
+          <rect class="box" x="188" y="310" width="140" height="60" rx="12"/><text class="t" x="258" y="336" text-anchor="middle">Export fees</text><text class="tm" x="258" y="354" text-anchor="middle">seller's quote</text>
+          <text class="t" x="342" y="345" text-anchor="middle">+</text>
+          <rect class="box" x="356" y="310" width="140" height="60" rx="12"/><text class="t" x="426" y="336" text-anchor="middle">Shipping</text><text class="tm" x="426" y="354" text-anchor="middle">port-pair table</text>
+          <text class="t" x="510" y="345" text-anchor="middle">+</text>
+          <rect class="box" x="524" y="310" width="140" height="60" rx="12"/><text class="t" x="594" y="336" text-anchor="middle">Duty &amp; tax</text><text class="tm" x="594" y="354" text-anchor="middle">destination rates</text>
+          <text class="t" x="678" y="345" text-anchor="middle">×</text>
+          <rect class="box" x="692" y="310" width="120" height="60" rx="12"/><text class="t" x="752" y="336" text-anchor="middle">FX rate</text><text class="tm" x="752" y="354" text-anchor="middle">daily job</text>
+          <line class="edge acc" x1="812" y1="340" x2="838" y2="340" marker-end="url(#m2a)"/>
+          <rect class="box acc" x="840" y="310" width="140" height="60" rx="12"/><text class="t tacc" x="910" y="336" text-anchor="middle">Landed estimate</text><text class="tm" x="910" y="354" text-anchor="middle">labelled estimate</text>
+        </svg>
+      </div>
+      <figcaption>Every verdict and every total is shown as guidance, with its source and the date its rule was last reviewed. Unknown inputs (no seller quote yet, no shipping lane for a port) show as "not yet estimated" instead of a guess.</figcaption>
+    </figure>
+    <div class="grid2">
+      <div class="card"><h3>Why rules live in data, not code</h3><p>Import laws change and differ by country. Keeping each rule as a row (country, type, threshold, wording, source, reviewed on) means a moderator can correct the Philippines RHD wording or add New Zealand without a release, and the site can show "rule last checked on…".</p></div>
+      <div class="card"><h3>Why the engine has no I/O</h3><p>The browse page shows a verdict on every card. Loading the five destinations' rules once and running a pure function per car keeps that free. It also makes the most important logic on the site the easiest to unit-test.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <h2>Data model</h2>
+    <p>Postgres tables, with row-level security so a seller can only edit their own listings and only the two people in a conversation can read it. Rules and cost tables don't link to listings; the engine reads them at request time.</p>
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 1000 470" role="img" aria-label="Entity diagram: a user may have one seller profile; a seller profile has many listings; a listing has many photos, one auction sheet, many saves and many conversations; a conversation has many messages. Separately, a destination has many eligibility rules, and cost tables hold shipping lanes, duty and tax rates and exchange rates.">
+          <!-- user -->
+          <rect class="box" x="20" y="20" width="210" height="112" rx="12"/><text class="t" x="36" y="44">User</text>
+          <text class="tm" x="36" y="66">email · name</text><text class="tm" x="36" y="84">role: buyer|seller|admin</text><text class="tm" x="36" y="102">home country</text><text class="tm" x="36" y="120">currency</text>
+          <!-- seller -->
+          <rect class="box" x="20" y="210" width="210" height="112" rx="12"/><text class="t" x="36" y="234">Seller profile</text>
+          <text class="tm" x="36" y="256">type: business|private</text><text class="tm" x="36" y="274">name · city · ships to</text><text class="tm" x="36" y="292">export fee defaults</text><text class="tm" x="36" y="310">status: pending|verified</text>
+          <line class="edge" x1="125" y1="132" x2="125" y2="210"/><text class="tl" x="133" y="176">1 – 0..1</text>
+          <!-- verification -->
+          <rect class="box acc" x="20" y="350" width="210" height="96" rx="12"/><text class="t tacc" x="36" y="374">Verification check</text><text class="tm" x="36" y="396">kind: registration|ID|</text><text class="tm" x="36" y="412">export record|ownership</text><text class="tm" x="36" y="430">document · status · expires</text>
+          <line class="edge" x1="125" y1="322" x2="125" y2="350"/><text class="tl" x="133" y="341">1 – n</text>
+          <!-- listing -->
+          <rect class="box acc" x="300" y="110" width="230" height="200" rx="12"/><text class="t tacc" x="316" y="134">Listing</text>
+          <text class="tm" x="316" y="156">make · model · grade name</text><text class="tm" x="316" y="174">chassis code · engine</text><text class="tm" x="316" y="192">year · month built</text><text class="tm" x="316" y="210">km · transmission · drive</text><text class="tm" x="316" y="228">steering: RHD|LHD</text><text class="tm" x="316" y="246">auction grade · interior</text><text class="tm" x="316" y="264">price ¥ · location</text><text class="tm" x="316" y="282">status · expires on</text>
+          <line class="edge" x1="230" y1="266" x2="300" y2="230"/><text class="tl" x="240" y="244">1 – n</text>
+          <!-- photo, sheet, saved -->
+          <rect class="box" x="600" y="20" width="190" height="70" rx="12"/><text class="t" x="616" y="44">Photo</text><text class="tm" x="616" y="66">url · order · alt text</text>
+          <rect class="box" x="600" y="110" width="190" height="88" rx="12"/><text class="t" x="616" y="134">Sheet or inspection</text><text class="tm" x="616" y="156">required · scan · grade</text><text class="tm" x="616" y="174">interior · notes</text>
+          <rect class="box" x="600" y="218" width="190" height="70" rx="12"/><text class="t" x="616" y="242">Saved car</text><text class="tm" x="616" y="264">user · listing</text>
+          <line class="edge" x1="530" y1="150" x2="600" y2="60"/><text class="tl" x="548" y="92">1 – n</text>
+          <line class="edge" x1="530" y1="168" x2="600" y2="156"/><text class="tl" x="545" y="154">1 – 1</text>
+          <line class="edge" x1="530" y1="240" x2="600" y2="252"/><text class="tl" x="545" y="238">1 – n</text>
+          <!-- conversation, message -->
+          <rect class="box" x="300" y="350" width="230" height="96" rx="12"/><text class="t" x="316" y="374">Conversation</text><text class="tm" x="316" y="396">listing · buyer · seller</text><text class="tm" x="316" y="414">status: open|closed</text><text class="tm" x="316" y="432">buyer's destination</text>
+          <rect class="box" x="600" y="350" width="190" height="96" rx="12"/><text class="t" x="616" y="374">Message</text><text class="tm" x="616" y="396">sender · body</text><text class="tm" x="616" y="414">attachments</text><text class="tm" x="616" y="432">read at</text>
+          <line class="edge" x1="415" y1="310" x2="415" y2="350"/><text class="tl" x="423" y="334">1 – n</text>
+          <line class="edge" x1="530" y1="398" x2="600" y2="398"/><text class="tl" x="545" y="390">1 – n</text>
+          <!-- rules side -->
+          <rect class="box group" x="820" y="12" width="168" height="450" rx="14"/><text class="tm" x="834" y="34">READ BY THE ENGINE</text>
+          <rect class="box" x="832" y="46" width="144" height="88" rx="12"/><text class="t" x="846" y="70">Destination</text><text class="tm" x="846" y="92">code · currency</text><text class="tm" x="846" y="110">arrival ports</text>
+          <rect class="box" x="832" y="170" width="144" height="124" rx="12"/><text class="t" x="846" y="194">Eligibility rule</text><text class="tm" x="846" y="216">type: age|RHD|</text><text class="tm" x="846" y="232">approval</text><text class="tm" x="846" y="250">threshold · wording</text><text class="tm" x="846" y="268">source · reviewed</text>
+          <line class="edge" x1="904" y1="134" x2="904" y2="170"/><text class="tl" x="912" y="156">1 – n</text>
+          <rect class="box" x="832" y="314" width="144" height="132" rx="12"/><text class="t" x="846" y="338">Cost tables</text><text class="tm" x="846" y="360">shipping lanes</text><text class="tm" x="846" y="378">duty &amp; tax rates</text><text class="tm" x="846" y="396">FX rates (daily)</text><text class="tm" x="846" y="414">reviewed on</text>
+        </svg>
+      </div>
+      <figcaption>The listing is the centre of the model. Each seller collects verification checks: three for a business, an ID check for a private owner plus one ownership check per car. Every listing carries an auction sheet or inspection report. Orders, deposits and reviews are left out on purpose: they only exist if JDM Shift decides to take part in payments.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="lifecycle">
+  <div class="wrap">
+    <h2>Listing lifecycle</h2>
+    <p>A listing moves through a small set of states. The status field drives what buyers see: only <span class="mono">live</span> and <span class="mono">reserved</span> cars appear in search, and a sold car stays reachable by its link so shared URLs don't break.</p>
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 1000 230" role="img" aria-label="Listing states: draft, submitted for review, live, reserved, sold. A review can send a listing back as changes requested, which returns it to draft. A live listing expires after 60 days and can be renewed, and a moderator can remove it.">
+          <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A6A6AD"/></marker></defs>
+          <rect class="box" x="20" y="40" width="140" height="46" rx="23"/><text class="t" x="90" y="68" text-anchor="middle">Draft</text>
+          <rect class="box dash" x="210" y="40" width="140" height="46" rx="23"/><text class="t" x="280" y="68" text-anchor="middle">In review</text>
+          <rect class="box acc" x="400" y="40" width="140" height="46" rx="23"/><text class="t tacc" x="470" y="68" text-anchor="middle">Live</text>
+          <rect class="box" x="590" y="40" width="140" height="46" rx="23"/><text class="t" x="660" y="68" text-anchor="middle">Reserved</text>
+          <rect class="box" x="780" y="40" width="140" height="46" rx="23"/><text class="t" x="850" y="68" text-anchor="middle">Sold</text>
+          <line class="edge" x1="160" y1="63" x2="208" y2="63" marker-end="url(#m3)"/><text class="tl" x="166" y="32">submit</text>
+          <line class="edge" x1="350" y1="63" x2="398" y2="63" marker-end="url(#m3)"/><text class="tl" x="352" y="32">approve</text>
+          <line class="edge" x1="540" y1="63" x2="588" y2="63" marker-end="url(#m3)"/><text class="tl" x="540" y="32">deal agreed</text>
+          <line class="edge" x1="730" y1="63" x2="778" y2="63" marker-end="url(#m3)"/><text class="tl" x="728" y="32">marked sold</text>
+          <rect class="box" x="210" y="160" width="140" height="46" rx="23"/><text class="t" x="280" y="188" text-anchor="middle">Changes asked</text>
+          <rect class="box" x="400" y="160" width="140" height="46" rx="23"/><text class="t" x="470" y="188" text-anchor="middle">Expired</text>
+          <rect class="box" x="590" y="160" width="140" height="46" rx="23"/><text class="t" x="660" y="188" text-anchor="middle">Removed</text>
+          <line class="edge" x1="280" y1="86" x2="280" y2="158" marker-end="url(#m3)"/><text class="tl" x="288" y="128">reject</text>
+          <path class="edge" d="M210 183 H90 V88" marker-end="url(#m3)"/><text class="tl" x="98" y="176">edit</text>
+          <line class="edge" x1="456" y1="86" x2="456" y2="158" marker-end="url(#m3)"/><text class="tl" x="398" y="128">60 days</text>
+          <line class="edge" x1="486" y1="158" x2="486" y2="88" marker-end="url(#m3)"/><text class="tl" x="494" y="128">renew</text>
+          <line class="edge" x1="530" y1="86" x2="610" y2="158" marker-end="url(#m3)"/><text class="tl" x="580" y="114">moderator</text>
+          <path class="edge" d="M660 86 V120 H500" marker-end="url(#m3)" stroke-dasharray="4 4"/><text class="tl" x="670" y="112">deal falls through</text>
+        </svg>
+      </div>
+      <figcaption>Only a verified seller can submit, and submit is blocked until an auction sheet or inspection report is attached. "In review" is dashed because checking each listing before it goes live is still a product choice; without it, submit goes straight to live and moderators act after the fact.</figcaption>
+    </figure>
+    <h3>Seller verification</h3>
+    <p>Decided: every seller is checked before their first listing goes live. Businesses and private owners take different paths into the same check queue.</p>
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 1000 250" role="img" aria-label="A new seller signs up and takes one of two paths: a business sends its registration, the owner's ID and an export record; a private owner sends an ID and proof of ownership for each car. Both go to a check queue. Missing or unclear documents send the seller back for more information. Passing makes the seller verified, which lets them submit listings. When a document expires the seller lapses and is checked again.">
+          <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A6A6AD"/></marker><marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F4C430"/></marker></defs>
+          <rect class="box" x="20" y="92" width="120" height="46" rx="23"/><text class="t" x="80" y="120" text-anchor="middle">Sign up</text>
+          <rect class="box" x="190" y="24" width="230" height="58" rx="12"/><text class="t" x="206" y="48">Business</text><text class="tm" x="206" y="68">registration · ID · export record</text>
+          <rect class="box" x="190" y="148" width="230" height="58" rx="12"/><text class="t" x="206" y="172">Private owner</text><text class="tm" x="206" y="192">ID · ownership per car (車検証)</text>
+          <path class="edge" d="M140 108 L188 60" marker-end="url(#m4)"/>
+          <path class="edge" d="M140 122 L188 172" marker-end="url(#m4)"/>
+          <rect class="box" x="470" y="92" width="150" height="46" rx="23"/><text class="t" x="545" y="120" text-anchor="middle">Being checked</text>
+          <path class="edge" d="M420 56 L468 104" marker-end="url(#m4)"/><text class="tl" x="436" y="70">send</text>
+          <path class="edge" d="M420 176 L468 128" marker-end="url(#m4)"/><text class="tl" x="436" y="166">send</text>
+          <rect class="box acc" x="670" y="92" width="130" height="46" rx="23"/><text class="t tacc" x="735" y="120" text-anchor="middle">Verified</text>
+          <line class="edge acc" x1="620" y1="115" x2="668" y2="115" marker-end="url(#m4a)"/><text class="tl" x="626" y="106">pass</text>
+          <rect class="box" x="850" y="92" width="130" height="46" rx="12"/><text class="t" x="915" y="113" text-anchor="middle">Can submit</text><text class="ts" x="915" y="130" text-anchor="middle">listings</text>
+          <line class="edge acc" x1="800" y1="115" x2="848" y2="115" marker-end="url(#m4a)"/>
+          <rect class="box" x="470" y="196" width="150" height="40" rx="20"/><text class="t" x="545" y="221" text-anchor="middle">More info needed</text>
+          <line class="edge" x1="530" y1="138" x2="530" y2="194" marker-end="url(#m4)"/><text class="tl" x="456" y="172" text-anchor="end">unclear</text>
+          <line class="edge" x1="560" y1="194" x2="560" y2="140" marker-end="url(#m4)"/><text class="tl" x="568" y="172">resend</text>
+          <rect class="box" x="670" y="196" width="130" height="40" rx="20"/><text class="t" x="735" y="221" text-anchor="middle">Lapsed</text>
+          <line class="edge" x1="735" y1="138" x2="735" y2="194" marker-end="url(#m4)"/><text class="tl" x="743" y="172">document expires</text>
+          <path class="edge" d="M670 216 H640 V128 H622" marker-end="url(#m4)"/>
+        </svg>
+      </div>
+      <figcaption>Still open: who does the checks (staff, an ID-verification service, or both), how fast, how often sellers are re-checked, and the exact wording of the "verified" label so it promises only what was checked.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="routes">
+  <div class="wrap">
+    <h2>Pages &amp; routes</h2>
+    <p>Public pages are rendered on the server and cached, because buyers find cars through search engines. Signed-in areas render per person. The design column says which screens exist on the canvas today.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Route</th><th>Who</th><th>Rendering</th><th>Design</th></tr></thead>
+        <tbody>
+          <tr><td><code>/</code></td><td>Everyone</td><td>Static, refreshed every few minutes</td><td><span class="pill done">Desktop + phone</span></td></tr>
+          <tr><td><code>/cars</code></td><td>Everyone</td><td>Server, filters in the URL</td><td><span class="pill done">Desktop + phone</span></td></tr>
+          <tr><td><code>/cars/[slug]</code></td><td>Everyone</td><td>Server, cached per listing</td><td><span class="pill done">Desktop + phone</span></td></tr>
+          <tr><td><code>/import/[country]</code></td><td>Everyone</td><td>Static from the rules table</td><td><span class="pill done">Desktop</span></td></tr>
+          <tr><td><code>/glossary</code></td><td>Everyone</td><td>Static</td><td><span class="pill done">Desktop</span></td></tr>
+          <tr><td><code>/sellers/[slug]</code></td><td>Everyone</td><td>Server, cached</td><td><span class="pill done">Desktop</span></td></tr>
+          <tr><td><code>/sell</code></td><td>Prospective sellers</td><td>Static</td><td><span class="pill done">Desktop</span></td></tr>
+          <tr><td><code>/inbox</code>, <code>/inbox/[id]</code></td><td>Buyers, sellers</td><td>Per person</td><td><span class="pill done">Desktop</span></td></tr>
+          <tr><td><code>/saved</code></td><td>Buyers</td><td>Per person</td><td><span class="pill done">Desktop</span></td></tr>
+          <tr><td><code>/seller</code>, <code>/seller/listings/new</code></td><td>Sellers</td><td>Per person</td><td><span class="pill done">Desktop</span></td></tr>
+          <tr><td><code>/admin/*</code></td><td>Moderators</td><td>Per person</td><td><span class="pill done">Desktop</span></td></tr>
+          <tr><td><code>/sign-in</code></td><td>Everyone</td><td>Static + auth provider</td><td><span class="pill done">Desktop</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>Stack</h2>
+    <p>The recommendation recorded in PRODUCT.md, laid out with the reason for each choice and when you'd swap it.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Layer</th><th>Choice</th><th>Why</th><th>Swap when</th></tr></thead>
+        <tbody>
+          <tr><td>Framework</td><td>Next.js (App Router) + TypeScript</td><td>Server-rendered listing pages for search engines; one codebase for buyers, sellers and admin</td><td>Unlikely to need swapping</td></tr>
+          <tr><td>Hosting</td><td>Vercel</td><td>Zero-setup deploys, image optimisation, cron</td><td>Costs grow at scale: move to a container host</td></tr>
+          <tr><td>Database</td><td>Postgres on Supabase</td><td>Relational data, row-level security, auth and storage in one account</td><td>Neon or RDS if you outgrow Supabase</td></tr>
+          <tr><td>Data access</td><td>Drizzle ORM</td><td>Typed queries and migrations that stay close to SQL</td><td>Prisma if the team prefers it</td></tr>
+          <tr><td>Auth</td><td>Supabase Auth</td><td>Email link and Google sign-in; roles stored on the user</td><td>Auth.js or Clerk if moving off Supabase</td></tr>
+          <tr><td>Files &amp; images</td><td>Supabase Storage + Next.js Image</td><td>Photos and auction-sheet scans, resized on the fly</td><td>Cloudflare R2 + Images for cheaper bandwidth</td></tr>
+          <tr><td>Search</td><td>Postgres full-text + filters</td><td>Enough for thousands of listings; nothing extra to run</td><td>Meilisearch or Typesense past roughly 10k listings or for typo-tolerant search</td></tr>
+          <tr><td>Email</td><td>Resend</td><td>Inquiry and reply notifications with React email templates</td><td>Postmark for heavier volume</td></tr>
+          <tr><td>Jobs</td><td>Vercel Cron</td><td>Daily FX rates, listing expiry, saved-search alerts</td><td>Inngest when jobs need retries and steps</td></tr>
+          <tr><td>Styling</td><td>Tailwind CSS v4, DESIGN.md tokens in <code>@theme</code></td><td>Utility classes generated straight from the design tokens (<code>font-display</code>, <code>text-headline</code>…)</td><td>—</td></tr>
+          <tr><td>Testing</td><td>Vitest + Playwright</td><td>Unit tests for the eligibility engine; browser tests for browse → detail → message</td><td>—</td></tr>
+          <tr><td>Monitoring</td><td>Sentry + Vercel Analytics</td><td>Errors and page performance</td><td>—</td></tr>
+          <tr><td>Payments</td><td><span class="pill later">Stripe Connect</span></td><td>Marketplace payouts to sellers, if payments are in scope</td><td>Only added after that decision</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="crosscut">
+  <div class="wrap">
+    <h2>Cross-cutting concerns</h2>
+    <div class="grid2">
+      <div class="card"><h3>Search engines</h3><ul class="plain"><li>Server-rendered listing pages with Vehicle structured data</li><li>Sitemaps split by make and by destination guide</li><li>Clean slugs: <code>/cars/1999-nissan-skyline-gt-r-bnr34-yokohama</code></li></ul></div>
+      <div class="card"><h3>Countries &amp; currencies</h3><ul class="plain"><li>Buyer's destination remembered in a cookie and the account</li><li>Prices stored in yen; converted for display with the day's rate</li><li>English first; copy kept in message files so other languages can follow</li></ul></div>
+      <div class="card"><h3>Trust &amp; safety</h3><ul class="plain"><li>Every seller verified before listing; documents stored privately and deleted when no longer needed</li><li>Report-a-listing on every car; moderator queue in admin</li><li>Rate limits on inquiries and sign-ups</li><li>Messages stay on-platform; contact details in early messages are flagged</li></ul></div>
+      <div class="card"><h3>Privacy</h3><ul class="plain"><li>Worldwide users: plan for GDPR and the Philippines Data Privacy Act from the start</li><li>Data export and account deletion in settings</li><li>Only first-party, essential cookies by default</li></ul></div>
+      <div class="card"><h3>Accessibility</h3><ul class="plain"><li>WCAG 2.2 AA, matching DESIGN.md's contrast and focus rules</li><li>Every photo gets alt text from the listing's facts</li><li>All motion respects reduced-motion settings</li></ul></div>
+      <div class="card"><h3>Performance</h3><ul class="plain"><li>Photos served as AVIF/WebP at the size shown</li><li>Browse page cached and filtered on the server, no client fetching spinners</li><li>Rules and rates cached in memory for the engine</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="wrap">
+    <h2>Open decisions</h2>
+    <p>These are still open in PRODUCT.md. The architecture above works without any of them; each one, if you say yes, adds the parts listed.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Decision</th><th>If yes, it adds</th><th>Blocks</th></tr></thead>
+        <tbody>
+          <tr><td>JDM Shift handles payments, deposits or escrow</td><td>Stripe Connect, Order and Payout tables, payment webhooks, seller onboarding with ID checks, refunds and disputes in admin</td><td>Checkout and order screens</td></tr>
+          <tr><td>Sellers are verified <span class="pill done">Decided: yes, all</span></td><td>Seller type and status, Verification check table, document upload, a check queue in admin, re-checks when documents expire; listings require an auction sheet or inspection report</td><td>Still open: who checks, turnaround, re-check cadence, badge wording</td></tr>
+          <tr><td>Shipping offered as a service</td><td>A shipping-partner integration, Quote table, live quotes in the cost estimator</td><td>Accurate landed cost</td></tr>
+          <tr><td>Private sellers allowed <span class="pill done">Decided: yes</span></td><td>A second sign-up path with ID plus proof of ownership (車検証) per car; ownership checked on each listing</td><td>Possible listing limits per private owner</td></tr>
+          <tr><td>Business model</td><td>Listing fees, subscriptions or commission: billing for sellers and invoices</td><td>Seller dashboard and pricing page</td></tr>
+          <tr><td>Moderation before publishing</td><td>The "In review" state and an admin approval queue</td><td>Listing lifecycle</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="phases">
+  <div class="wrap">
+    <h2>Phases</h2>
+    <p>No dates, just order. Each phase ends with something people can use.</p>
+    <div class="phases">
+      <div class="phase current"><span class="pill now">Now</span><h3>0 · Design &amp; prototype</h3><ul><li>Done: every buyer, seller and moderator screen, system states, emails, logo, PRODUCT.md, DESIGN.md</li><li>Decided: seller verification, private sellers</li><li>Next: phone versions of the account and seller screens</li><li>Clickable prototype on the canvas</li><li>Settle the open decisions</li></ul></div>
+      <div class="phase"><span class="pill later">Next</span><h3>1 · Browse MVP</h3><ul><li>Home, Browse, Car detail, import guides</li><li>Eligibility engine + rules for US, Canada, UK, Australia, Philippines</li><li>Seeded sample listings, clearly marked</li><li>Buyer accounts, saved cars</li></ul></div>
+      <div class="phase"><span class="pill later">Then</span><h3>2 · Marketplace</h3><ul><li>Seller sign-up with verification: business and private paths, check queue</li><li>Listing form with photo upload and required auction sheet</li><li>Inquiries, inbox and email notices</li><li>Moderation and reports</li><li>Listing expiry and renewals</li></ul></div>
+      <div class="phase"><span class="pill later">Later</span><h3>3 · Full cost &amp; scale</h3><ul><li>Cost estimator with shipping lanes, duty tables and daily FX</li><li>Saved-search alerts</li><li>Search index when inventory grows</li><li>Payments, only if decided</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="repo">
+  <div class="wrap">
+    <h2>Repo layout</h2>
+    <p>How the folder will look once Phase 1 starts. Today it holds only the top-level documents and <code>brand/</code>.</p>
+<pre>JDM-Shift/
+├── <b>PRODUCT.md</b>               product truth (exists)
+├── <b>DESIGN.md</b>                design system (exists)
+├── <b>brand/</b>                   logo SVGs (exists)
+├── docs/architecture.html   this page (exists)
+├── src/
+│   ├── app/
+│   │   ├── (public)/        home, cars, cars/[slug], import/[country], sellers/[slug]
+│   │   ├── (account)/       inbox, saved, settings
+│   │   ├── seller/          dashboard, listings/new, listings/[id]
+│   │   ├── admin/           queue, listings, reports, rules
+│   │   └── api/             cron jobs, webhooks
+│   ├── components/          header, listing card, verdict badge, country pills …
+│   ├── lib/
+│   │   ├── eligibility/     <b>pure engine + tests</b>
+│   │   ├── cost/            estimator + tests
+│   │   ├── db/              Drizzle schema, queries, migrations
+│   │   └── auth/            session + role checks
+│   └── styles/              globals.css (Tailwind) + typography.css (@theme tokens)
+├── supabase/                migrations, row-level security policies, seed data
+└── tests/                   Playwright flows</pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built from PRODUCT.md and DESIGN.md in the JDM Shift project, 30 November 2026. Import rules mentioned here are examples of the rule types the engine handles, not legal advice.</p>
+  </div>
+</footer>

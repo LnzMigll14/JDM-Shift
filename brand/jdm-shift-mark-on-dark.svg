@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="JDM Shift">
+  <title>JDM Shift — shift-gate mark (for dark backgrounds)</title>
+  <path d="M12 12v40M32 12v40M52 12v40M12 32h40" fill="none" stroke="#F4F4F2" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="52" cy="12" r="8" fill="#F4C430" stroke="#0B0B0C" stroke-width="3"/>
+</svg>

@@ -1,0 +1,81 @@
+/*
+  JDM Shift typography tokens for Tailwind CSS v4: "Badge & Spec Sheet" (see DESIGN.md › Typography).
+  Imported by globals.css after `@import "tailwindcss"`.
+
+  Families read next/font CSS variables when they are set
+  (--font-archivo, --font-plex-mono, --font-plex-jp) and fall back to the plain names.
+
+  Classes these tokens create:
+    font-display · font-body · font-mono · font-jp
+    text-display · text-headline-lg · text-headline · text-title · text-title-sm
+    text-lead · text-body · text-small · text-label · text-caption
+    leading-display · leading-tight · leading-title · leading-body
+    tracking-display · tracking-label
+    max-w-measure
+  Plus Tailwind's own: font-stretch-125% (expanded), font-medium … font-black, uppercase.
+
+  Rules:
+  - Display and headline type is always expanded: pair font-display with font-stretch-125% (The Badge Rule).
+  - Car data (chassis code, grade, year, km) uses font-mono (The Spec Sheet Rule).
+  - IBM Plex Sans JP sits second in every stack so Japanese terms render in a matched face.
+
+  Example headline:
+    <h2 class="font-display font-stretch-125% font-extrabold text-headline uppercase">…</h2>
+*/
+
+@theme inline {
+  /* Families */
+  --font-jp: var(--font-plex-jp, "IBM Plex Sans JP"), sans-serif;
+  --font-display: var(--font-archivo, "Archivo"), var(--font-plex-jp, "IBM Plex Sans JP"), "Arial Black", sans-serif;
+  --font-body: var(--font-archivo, "Archivo"), var(--font-plex-jp, "IBM Plex Sans JP"), system-ui, sans-serif;
+  --font-sans: var(--font-archivo, "Archivo"), var(--font-plex-jp, "IBM Plex Sans JP"), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono, "IBM Plex Mono"), var(--font-plex-jp, "IBM Plex Sans JP"), ui-monospace, monospace;
+}
+
+@theme {
+  /* Sizes (each with its default line height) */
+  --text-display: clamp(2rem, 4.4vw, 4rem);           /* 32–64px · hero headline only */
+  --text-display--line-height: 1;
+  --text-headline-lg: clamp(1.75rem, 3.4vw, 3rem);    /* 28–48px · car names, page titles */
+  --text-headline-lg--line-height: 1;
+  --text-headline: clamp(1.5rem, 2.8vw, 2.375rem);    /* 24–38px · section titles */
+  --text-headline--line-height: 1;
+  --text-title: 1.375rem;                              /* 22px · step titles, panel headings */
+  --text-title--line-height: 1.3;
+  --text-title-sm: 1.125rem;                           /* 18px · card car names */
+  --text-title-sm--line-height: 1.3;
+  --text-lead: 1.125rem;                               /* 18px · hero and intro paragraphs */
+  --text-lead--line-height: 1.55;
+  --text-body: 1rem;                                   /* 16px · body copy, inputs */
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;                              /* 14px · secondary text, table cells */
+  --text-small--line-height: 1.5;
+  --text-label: 0.8125rem;                             /* 13px · mono data, field labels */
+  --text-label--line-height: 1.4;
+  --text-caption: 0.75rem;                             /* 12px · badges, fine print */
+  --text-caption--line-height: 1.4;
+
+  /* Line height */
+  --leading-display: 1;
+  --leading-tight: 1.1;
+  --leading-title: 1.3;
+  --leading-body: 1.6;
+
+  /* Letter spacing */
+  --tracking-display: 0em;
+  --tracking-label: 0.04em;
+
+  /* Reading width */
+  --container-measure: 68ch;
+}
+
+/* "JDM SHIFT" beside the shift-gate mark */
+@utility wordmark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 1;
+  letter-spacing: 0;
+  display: inline-block;
+  transform: skewX(-8deg);
+}

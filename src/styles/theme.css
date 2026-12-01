@@ -1,0 +1,89 @@
+/*
+  JDM Shift design tokens for Tailwind CSS v4: colours, corners, spacing, widths and motion
+  (see DESIGN.md). Typography lives in typography.css. Imported by globals.css.
+
+  Tailwind's default colour palette is still available. To allow only these colours,
+  add `--color-*: initial;` as the first line inside @theme below.
+
+  Rules worth keeping in mind:
+  - The One Plate Rule: kei-plate-yellow marks the one main action or a positive import verdict.
+  - Stop red is only for "Can't import" and form-field errors.
+  - No drop shadows; depth comes from garage-black → bay-floor → panel steps and hairlines.
+*/
+
+@theme {
+  /* ── Colours ─────────────────────────────────────────── */
+  /* Primary: Kei Plate Yellow */
+  --color-kei-plate-yellow: #F4C430;         /* main action, "Can import", logo dot */
+  --color-kei-plate-yellow-lit: #FFD65C;     /* hover on yellow */
+  --color-kei-plate-yellow-on-light: #E0A800; /* yellow on light backgrounds */
+
+  /* Neutrals: grounds and surfaces, darkest first */
+  --color-garage-black: #0B0B0C;   /* page ground; text on yellow/white fills */
+  --color-bay-floor: #0F0F11;      /* alternating full-width sections */
+  --color-panel: #141416;          /* cards, sidebars, search bar */
+  --color-photo-well: #151518;     /* behind images while they load */
+  --color-chip: #1C1C20;           /* filter chips */
+
+  /* Neutrals: lines */
+  --color-divider: #222226;        /* header and section dividers */
+  --color-hairline: #26262A;       /* card borders, dividers inside panels */
+  --color-field-edge: #2E2E33;     /* input borders */
+  --color-ghost-edge: #3A3A40;     /* ghost button borders */
+  --color-hover-edge: #45454B;     /* card border on hover */
+  --color-badge-dash: #6A6A72;     /* dashed "eligible later" badge edge */
+
+  /* Neutrals: text */
+  --color-headlight-white: #F4F4F2; /* headings, primary text, selected pills */
+  --color-body-grey: #C9C9CE;       /* long text */
+  --color-muted-grey: #A6A6AD;      /* secondary labels */
+  --color-fine-print-grey: #8E8E95; /* disclaimers, credits (the darkest text allowed) */
+
+  /* Tertiary: the auction sheet */
+  --color-auction-paper: #EDEBE4;
+  --color-auction-ink: #1A1A1C;
+
+  /* Tertiary: Stop Red ("Can't import" and form errors only) */
+  --color-stop-red-ground: #2A1416;
+  --color-stop-red-edge: #7A2E33;
+  --color-stop-red-text: #FFC2C6;
+
+  /* ── Corners ─────────────────────────────────────────── */
+  --radius-field: 10px;   /* inputs, small controls */
+  --radius-button: 12px;  /* buttons */
+  --radius-card: 16px;    /* listing cards, tables */
+  --radius-panel: 18px;   /* sidebars, asides, sections */
+  --radius-frame: 22px;   /* hero and feature frames */
+  /* Pills use Tailwind's rounded-full. */
+
+  /* ── Spacing (named steps; Tailwind's numeric scale still works) ── */
+  --spacing-xs: 0.5rem;     /* 8px  · inside tight groups */
+  --spacing-sm: 0.75rem;    /* 12px · between related controls */
+  --spacing-md: 1.25rem;    /* 20px · card padding, phone gutter */
+  --spacing-lg: 2rem;       /* 32px · desktop gutter, between blocks */
+  --spacing-xl: 3.5rem;     /* 56px · between groups in a section */
+  --spacing-section: 6.5rem; /* 104px · vertical section padding on desktop */
+
+  /* ── Page widths ─────────────────────────────────────── */
+  --container-page: 80rem;    /* 1280px · default centred column */
+  --container-browse: 85rem;  /* 1360px · browse page with filters */
+  --container-form: 70rem;    /* 1120px · sign-up and document steps */
+
+  /* ── Motion ──────────────────────────────────────────── */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);  /* every UI transition (160–300ms) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);     /* hero photo settle, headline reveal */
+
+  --animate-rise: rise 640ms cubic-bezier(0.23, 1, 0.32, 1) both;     /* copy entering once on load */
+  --animate-settle: settle 1800ms cubic-bezier(0.16, 1, 0.3, 1) both; /* hero photo, once */
+  --animate-line-up: line-up 1000ms cubic-bezier(0.16, 1, 0.3, 1) both; /* hero headline lines */
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+  @keyframes settle {
+    from { opacity: 0; transform: scale(1.12); }
+  }
+  @keyframes line-up {
+    from { transform: translateY(108%); }
+  }
+}

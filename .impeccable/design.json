@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T09:52:50.684Z",
+  "title": "Design System: JDM Shift",
+  "extensions": {
+    "colorMeta": {
+      "kei-plate-yellow": {
+        "role": "primary",
+        "displayName": "Kei Plate Yellow",
+        "canonical": "oklch(84.0% 0.160 89)",
+        "tonalRamp": [
+          "#0F0B02",
+          "#302300",
+          "#573E00",
+          "#815A00",
+          "#A47C00",
+          "#BEA258",
+          "#D8C89E",
+          "#F5EEDD"
+        ]
+      },
+      "kei-plate-yellow-lit": {
+        "role": "primary",
+        "displayName": "Kei Plate Yellow, Lit",
+        "canonical": "oklch(88.9% 0.145 90)",
+        "tonalRamp": [
+          "#0F0B03",
+          "#2F2401",
+          "#543F00",
+          "#7D5C00",
+          "#9F7E00",
+          "#BAA361",
+          "#D6C8A2",
+          "#F4EEDE"
+        ]
+      },
+      "kei-plate-yellow-on-light": {
+        "role": "primary",
+        "displayName": "Kei Plate Yellow, Deep",
+        "canonical": "oklch(76.3% 0.157 84)",
+        "tonalRamp": [
+          "#100A02",
+          "#322200",
+          "#5A3C00",
+          "#855800",
+          "#A87A00",
+          "#C1A05B",
+          "#DBC79F",
+          "#F6EEDD"
+        ]
+      },
+      "garage-black": {
+        "role": "neutral",
+        "displayName": "Garage Black",
+        "canonical": "oklch(15.0% 0.002 286)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424243",
+          "#616162",
+          "#828283",
+          "#A5A5A6",
+          "#C9C9C9",
+          "#EEEEEF"
+        ]
+      },
+      "bay-floor": {
+        "role": "neutral",
+        "displayName": "Bay Floor",
+        "canonical": "oklch(16.9% 0.004 285)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#A5A5A6",
+          "#C9C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "oklch(19.2% 0.004 286)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#A5A5A6",
+          "#C9C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "photo-well": {
+        "role": "neutral",
+        "displayName": "Photo Well",
+        "canonical": "oklch(19.7% 0.006 285)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252526",
+          "#424244",
+          "#616164",
+          "#828285",
+          "#A5A5A7",
+          "#C9C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "chip": {
+        "role": "neutral",
+        "displayName": "Chip",
+        "canonical": "oklch(22.8% 0.008 285)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#252526",
+          "#424244",
+          "#616165",
+          "#828286",
+          "#A5A5A8",
+          "#C9C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(27.0% 0.007 285)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#252526",
+          "#424244",
+          "#616165",
+          "#828286",
+          "#A5A5A8",
+          "#C9C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "oklch(30.3% 0.009 285)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#252527",
+          "#424245",
+          "#616166",
+          "#828287",
+          "#A4A4A8",
+          "#C9C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "ghost-edge": {
+        "role": "neutral",
+        "displayName": "Ghost Edge",
+        "canonical": "oklch(35.1% 0.010 285)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#252527",
+          "#414245",
+          "#606166",
+          "#828288",
+          "#A4A4A9",
+          "#C9C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "hover-edge": {
+        "role": "neutral",
+        "displayName": "Hover Edge",
+        "canonical": "oklch(39.3% 0.010 285)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#252527",
+          "#414245",
+          "#616166",
+          "#828287",
+          "#A4A4A9",
+          "#C9C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "headlight-white": {
+        "role": "neutral",
+        "displayName": "Headlight White",
+        "canonical": "oklch(96.7% 0.003 106)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#A5A5A4",
+          "#C9C9C8",
+          "#EEEEEE"
+        ]
+      },
+      "body-grey": {
+        "role": "neutral",
+        "displayName": "Body Grey",
+        "canonical": "oklch(83.7% 0.007 286)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#252526",
+          "#424244",
+          "#616165",
+          "#828286",
+          "#A5A5A8",
+          "#C9C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "muted-grey": {
+        "role": "neutral",
+        "displayName": "Muted Grey",
+        "canonical": "oklch(72.7% 0.010 286)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#252527",
+          "#424245",
+          "#616166",
+          "#828287",
+          "#A4A4A9",
+          "#C9C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "fine-print-grey": {
+        "role": "neutral",
+        "displayName": "Fine-print Grey",
+        "canonical": "oklch(64.9% 0.010 286)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#252527",
+          "#414145",
+          "#616166",
+          "#828288",
+          "#A4A4A9",
+          "#C9C9CB",
+          "#EEEEEF"
+        ]
+      },
+      "auction-paper": {
+        "role": "tertiary",
+        "displayName": "Auction Paper",
+        "canonical": "oklch(94.0% 0.010 93)",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#262523",
+          "#43423E",
+          "#63615C",
+          "#84827D",
+          "#A6A5A1",
+          "#CAC9C7",
+          "#EFEEED"
+        ]
+      },
+      "auction-ink": {
+        "role": "tertiary",
+        "displayName": "Auction Ink",
+        "canonical": "oklch(21.9% 0.004 286)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#A5A5A6",
+          "#C9C9CA",
+          "#EEEEEF"
+        ]
+      },
+      "stop-red-ground": {
+        "role": "tertiary",
+        "displayName": "Stop Red, Ground",
+        "canonical": "oklch(22.3% 0.036 14)",
+        "tonalRamp": [
+          "#0D0A0A",
+          "#2B2323",
+          "#4D3D3E",
+          "#725A5B",
+          "#947B7C",
+          "#B3A0A1",
+          "#D2C6C6",
+          "#F2EDED"
+        ]
+      },
+      "stop-red-edge": {
+        "role": "tertiary",
+        "displayName": "Stop Red, Edge",
+        "canonical": "oklch(41.2% 0.106 19)",
+        "tonalRamp": [
+          "#110909",
+          "#361D1D",
+          "#603334",
+          "#8E4A4C",
+          "#B36B6C",
+          "#CB9595",
+          "#E2C0BF",
+          "#F9EAEA"
+        ]
+      },
+      "stop-red-text": {
+        "role": "tertiary",
+        "displayName": "Stop Red, Text",
+        "canonical": "oklch(87.0% 0.070 14)",
+        "tonalRamp": [
+          "#0F090A",
+          "#302021",
+          "#57383B",
+          "#805356",
+          "#A47377",
+          "#BF9A9D",
+          "#D9C3C4",
+          "#F5ECEC"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only; uppercase, revealed line by line on load."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and car names; uppercase."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step titles, card car names, panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations and verdict reasons for first-time importers."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Eyebrows, step numbers and car data: chassis codes, grades, mileage."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "JDM SHIFT in Archivo Black, expanded, skewed -8deg, beside the shift-gate mark."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-strong",
+        "value": "cubic-bezier(.23,1,.32,1)",
+        "purpose": "Every UI transition and the entrance choreography."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Hero photo settle and headline line reveal."
+      },
+      {
+        "name": "press",
+        "value": "transform 160ms cubic-bezier(.23,1,.32,1); :active scale(0.97)",
+        "purpose": "Press feedback on every pressable element."
+      },
+      {
+        "name": "card-lift",
+        "value": "transform 220ms cubic-bezier(.23,1,.32,1); hover translateY(-2px), photo scale(1.03) over 300ms",
+        "purpose": "Listing card hover on fine pointers only."
+      },
+      {
+        "name": "underline-draw",
+        "value": "background-size 220ms cubic-bezier(.23,1,.32,1)",
+        "purpose": "Text links draw a yellow underline on hover."
+      },
+      {
+        "name": "verdict-swap",
+        "value": "opacity 200ms ease-out, transform 200ms cubic-bezier(.23,1,.32,1); @starting-style translateY(4px)",
+        "purpose": "New import verdict or fact line fades in when the country changes."
+      },
+      {
+        "name": "hero-entrance",
+        "value": "photo 1800ms scale 1.12->1; light sweep 1700ms at 900ms; lines 1000ms staggered 260/350/440ms; copy 640ms at 540-700ms",
+        "purpose": "Runs once on load; reduced motion becomes a 300ms fade."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "390px"
+      },
+      {
+        "name": "sidebar-stack",
+        "value": "840px"
+      },
+      {
+        "name": "container",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per view.",
+      "html": "<button class=\"ds-btn-primary\">Find cars I can import</button>",
+      "css": ".ds-btn-primary{background:#F4C430;color:#0B0B0C;border:0;border-radius:12px;min-height:52px;padding:0 26px;font:600 16px Archivo,system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease}.ds-btn-primary:hover{background:#FFD65C}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid #F4C430;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions such as Sign in and Save this car.",
+      "html": "<button class=\"ds-btn-ghost\">Save this car</button>",
+      "css": ".ds-btn-ghost{background:transparent;color:#F4F4F2;border:1px solid #3A3A40;border-radius:12px;min-height:52px;padding:0 26px;font:500 16px Archivo,system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),border-color 160ms ease}.ds-btn-ghost:hover{border-color:#F4F4F2}.ds-btn-ghost:active{transform:scale(.97)}.ds-btn-ghost:focus-visible{outline:2px solid #F4C430;outline-offset:2px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Text input with a visible label above.",
+      "html": "<label class=\"ds-field\">Make, model or chassis code<input type=\"text\" placeholder=\"Skyline, Supra, FD3S\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font:500 13px Archivo,system-ui,sans-serif;color:#A6A6AD;background:#0B0B0C;padding:16px}.ds-field input{background:#141416;color:#F4F4F2;border:1px solid #2E2E33;border-radius:10px;min-height:52px;padding:0 14px;font:400 16px Archivo,system-ui,sans-serif}.ds-field input:focus-visible{outline:2px solid #F4C430;outline-offset:2px}"
+    },
+    {
+      "name": "Country Pills",
+      "kind": "chip",
+      "refersTo": "pill-country",
+      "description": "Pick where the car ships to; the selected pill inverts.",
+      "html": "<div class=\"ds-pills\"><button class=\"ds-pill\" aria-pressed=\"true\">US</button><button class=\"ds-pill\" aria-pressed=\"false\">Canada</button><button class=\"ds-pill\" aria-pressed=\"false\">UK</button></div>",
+      "css": ".ds-pills{display:flex;gap:8px;background:#0B0B0C;padding:16px}.ds-pill{min-height:40px;padding:0 14px;border-radius:999px;font:500 14px Archivo,system-ui,sans-serif;background:transparent;color:#E4E4E7;border:1px solid rgba(255,255,255,.22);cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease,color 160ms ease}.ds-pill[aria-pressed=\"true\"]{background:#F4F4F2;color:#0B0B0C;border-color:#F4F4F2;font-weight:600}.ds-pill:hover{border-color:#F4F4F2}.ds-pill:active{transform:scale(.96)}.ds-pill:focus-visible{outline:2px solid #F4C430;outline-offset:2px}"
+    },
+    {
+      "name": "Verdict Badges",
+      "kind": "custom",
+      "refersTo": "badge-can-import",
+      "description": "Signature component: whether a car can be imported to the buyer's country.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-badge ds-ok\">Can import · US</span><span class=\"ds-badge ds-later\">US from 2027</span><span class=\"ds-badge ds-no\">Can't import</span></div>",
+      "css": ".ds-badges{display:flex;gap:8px;background:#0B0B0C;padding:16px}.ds-badge{display:inline-flex;align-items:center;border-radius:999px;font:600 12px Archivo,system-ui,sans-serif;padding:5px 9px}.ds-ok{background:#F4C430;color:#0B0B0C}.ds-later{color:#F4F4F2;border:1px dashed #6A6A72;padding:4px 9px}.ds-no{background:#2A1416;color:#FFC2C6;border:1px solid #7A2E33;padding:4px 9px}"
+    },
+    {
+      "name": "Listing Card",
+      "kind": "card",
+      "refersTo": "card-listing",
+      "description": "A car for sale with its key data and verdict.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-photo\"></div><div class=\"ds-card-body\"><div class=\"ds-card-meta\"><span>1999 · BNR34</span><span>Grade 4</span></div><h3>Nissan Skyline GT-R V-spec</h3><p>68,200 km · Yokohama</p><div class=\"ds-card-row\"><strong>¥18,500,000</strong><span class=\"ds-card-ok\">Can import · US</span></div></div></a>",
+      "css": ".ds-card{display:flex;flex-direction:column;width:300px;background:#141416;border:1px solid #26262A;border-radius:16px;overflow:hidden;color:#F4F4F2;text-decoration:none;transition:transform 220ms cubic-bezier(.23,1,.32,1),border-color 220ms ease}.ds-card:hover{transform:translateY(-2px);border-color:#45454B}.ds-card-photo{aspect-ratio:4/3;background:#151518}.ds-card-body{padding:18px;display:flex;flex-direction:column;gap:10px;font-family:Archivo,system-ui,sans-serif}.ds-card-meta{display:flex;justify-content:space-between;font:500 12px 'IBM Plex Mono',monospace;color:#A6A6AD}.ds-card h3{margin:0;font-size:18px;font-weight:600}.ds-card p{margin:0;font-size:14px;color:#A6A6AD}.ds-card-row{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid #26262A}.ds-card-ok{background:#F4C430;color:#0B0B0C;font-size:12px;font-weight:600;padding:5px 9px;border-radius:999px}"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Shift-gate logo lockup, text links, ghost Sign in.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 12v40M32 12v40M52 12v40M12 32h40\"/><circle cx=\"52\" cy=\"12\" r=\"9\" fill=\"#F4C430\" stroke=\"#0B0B0C\" stroke-width=\"3\"/></svg><span>JDM SHIFT</span></a><nav><a href=\"#\">Browse cars</a><a href=\"#\">How importing works</a></nav><a class=\"ds-signin\" href=\"#\">Sign in</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:32px;padding:16px 24px;background:#0B0B0C;border-bottom:1px solid #222226;font:500 15px Archivo,system-ui,sans-serif}.ds-nav a{color:#F4F4F2;text-decoration:none;transition:color 160ms ease}.ds-nav nav{display:flex;gap:24px;flex:1}.ds-nav nav a:hover{color:#F4C430}.ds-logo{display:inline-flex;align-items:center;gap:10px}.ds-logo span{font:900 22px Archivo,sans-serif;font-stretch:125%;line-height:1;display:inline-block;transform:skewX(-8deg)}.ds-signin{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #3A3A40;border-radius:10px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Garage",
+    "overview": "JDM Shift looks like a car park after hours: a near-black ground, the cars lit as the brightest things on screen, and everything else stepping back into the dark. Interface chrome is thin hairlines and quiet greys; the only colour that speaks is Kei Plate Yellow, the yellow of a Japanese kei-car number plate, and it speaks only where a decision or a verdict lives.\n\nType is split into two voices from one family. Wide, extended, uppercase Archivo headlines echo the badges on the cars; Archivo at normal width does the explaining, because the main reader is a first-time importer who needs to understand, not be impressed. Data the car world uses (chassis codes, auction grades, mileage) is set in IBM Plex Mono so it reads as a spec sheet, with IBM Plex Sans JP for the Japanese terms.\n\nInteraction is precise and tactile, like a good short-shifter: buttons give under the press, cards lift two pixels, underlines draw in. Motion is quick, ease-out, and almost always tied to something the person did. The one exception is the hero, which enters once on load.",
+    "keyCharacteristics": [
+      "Near-black ground with tonal panels, not shadows.",
+      "One accent, Kei Plate Yellow, used for actions and positive import verdicts only.",
+      "Wide, badge-like uppercase display type over the same family at normal width; IBM Plex Mono for car data.",
+      "Real car imagery at night or dusk, never decorative illustration.",
+      "Quick, interruptible motion (160–300 ms, strong ease-out); a single choreographed hero entrance."
+    ],
+    "rules": [
+      {
+        "name": "The One Plate Rule",
+        "body": "Kei Plate Yellow marks what to do next or a positive verdict, and nothing else. If two yellow buttons appear on one screen, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Wash Rule",
+        "body": "Grounds are flat. The only gradients allowed are legibility scrims over a photograph and the hero's one-time light sweep.",
+        "section": "colors"
+      },
+      {
+        "name": "The Spec Sheet Rule",
+        "body": "Anything a seller in Japan would write on a sheet (chassis code, grade, year, km) is set in IBM Plex Mono. Anything that explains it is set in Archivo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Badge Rule",
+        "body": "Display type is always expanded, never condensed. If a headline doesn't fit, shorten the words or lower the size; don't switch to a narrower width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lit Car Rule",
+        "body": "The brightest thing on any screen is a car or the one yellow action. If a UI surface competes with the photograph, darken the surface.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Kei Plate Yellow to the one main action and positive verdicts on each screen (The One Plate Rule).",
+      "Do set chassis codes, grades, years and mileage in IBM Plex Mono (The Spec Sheet Rule).",
+      "Do use night or dusk car photography in 4:3 frames on the Photo Well colour, with no captions on images.",
+      "Do give every pressable element a 0.97 press scale and gate hover effects behind fine pointers.",
+      "Do keep UI motion between 160 and 300ms with cubic-bezier(.23,1,.32,1); let only the hero entrance run longer (up to 1.8s), once.",
+      "Do respect reduced motion: keep fades, remove movement."
+    ],
+    "donts": [
+      "Don't add drop shadows or gradient backgrounds; depth is tonal (The No Wash Rule).",
+      "Don't use Stop Red for anything except a \"Can't import\" verdict or a form-field error.",
+      "Don't put more than one yellow button on a screen.",
+      "Don't animate on scroll, loop animations, or use carousels and timed slides.",
+      "Don't use the Rising Sun rays or other loaded national emblems as decoration.",
+      "Don't imply inspection, escrow or verification with badges or icons; verdicts are guidance, and the UI says so."
+    ]
+  }
+}

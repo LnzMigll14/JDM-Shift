@@ -1,0 +1,4 @@
+/* Import this once from src/app/layout.tsx: import "@/styles/globals.css"; */
+@import "tailwindcss";
+@import "./theme.css";
+@import "./typography.css";

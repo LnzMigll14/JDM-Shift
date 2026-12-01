@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/architecture.html"
+        ],
+        "createdAt": "2026-11-30T09:23:55.166Z",
+        "reason": "Claude: page sets body background #0B0B0C via --bg token and the artifact publish adds the <body> skeleton; flagged text (#C9C9CE, #A6A6AD on #0B0B0C) is 8:1+ contrast"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/architecture.html"
+        ],
+        "createdAt": "2026-11-30T09:23:55.338Z",
+        "reason": "Claude: sections and table wrappers hold padded children (.wrap 72px padding-block, table cells 12px 14px); text is never flush to a border"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "docs/architecture.html"
+        ],
+        "createdAt": "2026-11-30T09:27:54.581Z",
+        "reason": "Claude: flagged text is 11-11.5px labels inside SVG diagrams (diagram guidance asks 11-13px); diagrams now keep a 980px minimum and scroll sideways on phones so labels never shrink below about 11px; page body text is 14-18px"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="64" viewBox="0 0 360 64" role="img" aria-label="JDM Shift">
+  <title>JDM Shift — horizontal lockup (for dark backgrounds)</title>
+  <!-- The wordmark is live text in Archivo Black at 125% width (Google Fonts, OFL), skewed -8 degrees.
+       Convert it to outlines in a vector editor before using this file outside the website. -->
+  <path d="M12 12v40M32 12v40M52 12v40M12 32h40" fill="none" stroke="#F4F4F2" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="52" cy="12" r="8" fill="#F4C430" stroke="#0B0B0C" stroke-width="3"/>
+  <text x="82" y="44" transform="skewX(-8) translate(6 0)" font-family="Archivo, 'Arial Black', sans-serif" font-weight="900" font-stretch="125%" font-size="34" fill="#F4F4F2">JDM SHIFT</text>
+</svg>
