@@ -37,9 +37,9 @@
   --text-display: clamp(2rem, 4.4vw, 4rem);           /* 32–64px · hero headline only */
   --text-display--line-height: 1;
   --text-headline-lg: clamp(1.75rem, 3.4vw, 3rem);    /* 28–48px · car names, page titles */
-  --text-headline-lg--line-height: 1;
+  --text-headline-lg--line-height: 1.05; /* a hair more than 1: these wrap to 3–5 lines on phones */
   --text-headline: clamp(1.5rem, 2.8vw, 2.375rem);    /* 24–38px · section titles */
-  --text-headline--line-height: 1;
+  --text-headline--line-height: 1.05;
   --text-title: 1.375rem;                              /* 22px · step titles, panel headings */
   --text-title--line-height: 1.3;
   --text-title-sm: 1.125rem;                           /* 18px · card car names */

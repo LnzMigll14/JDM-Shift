@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { pageColumn } from "@/lib/ui";
 import { HeroSearch } from "./HeroSearch";
 
 /**
@@ -42,9 +43,15 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-garage-black/70 to-transparent"
       />
+      {/* Phones only: on a narrow screen the text sits over the car, so dim the whole photo a little more. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-garage-black/45 md:hidden"
+      />
 
-      {/* Layer 3: the content. pt-40 clears the floating header; less padding below looks optically centred. */}
-      <div className="mx-auto flex min-h-svh max-w-page flex-col justify-center px-lg pt-40 pb-24">
+      {/* Layer 3: the content. Top padding clears the floating header (smaller on phones, where the
+          screen is short); less padding below than above looks optically centred. */}
+      <div className={`${pageColumn} flex min-h-svh flex-col justify-center pt-28 pb-16 sm:pt-40 sm:pb-24`}>
         <div className="flex max-w-[700px] flex-col">
           {/* Group 1, the message: headline + intro, spaced tightly. */}
           <h1 className="font-display font-stretch-125% font-extrabold text-display uppercase">
@@ -56,13 +63,14 @@ export function Hero() {
           </h1>
 
           {/* max-w-[44ch]: number first, then the unit (ch = about one character wide). */}
-          <p className="mt-6 max-w-[44ch] text-lead text-body-grey motion-safe:animate-rise">
+          {/* text-pretty: the browser avoids leaving one short word alone on the last line. */}
+          <p className="mt-5 max-w-[44ch] text-lead text-pretty text-body-grey motion-safe:animate-rise sm:mt-6">
             Cars listed by sellers in Japan. Each one shows whether it can be imported to your country,
             and roughly what it costs once it lands.
           </p>
 
           {/* Group 2, the action: more space above separates it from the message. */}
-          <div className="mt-12">
+          <div className="mt-10 sm:mt-12">
             <HeroSearch />
           </div>
         </div>

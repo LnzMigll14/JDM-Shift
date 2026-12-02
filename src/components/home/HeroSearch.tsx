@@ -47,9 +47,11 @@ export function HeroSearch() {
           className="min-h-[52px] min-w-0 flex-1 basis-60 bg-transparent px-3 text-body text-headlight-white outline-none placeholder:text-fine-print-grey"
         />
         <input type="hidden" name="to" value={dest} />
+        {/* On phones the button wraps under the input; grow makes it full width there instead of hanging left.
+            sm:grow-0 puts it back to its own width when both fit on one line. */}
         <button
           type="submit"
-          className={`min-h-[52px] cursor-pointer rounded-button bg-kei-plate-yellow px-[26px] font-semibold text-garage-black transition-[background-color,transform] ${quickTransition} hover:bg-kei-plate-yellow-lit active:scale-[0.97] ${focusRing}`}
+          className={`min-h-[52px] grow cursor-pointer rounded-button sm:grow-0 bg-kei-plate-yellow px-[26px] font-semibold text-garage-black transition-[background-color,transform] ${quickTransition} hover:bg-kei-plate-yellow-lit active:scale-[0.97] ${focusRing}`}
         >
           Find cars I can import
         </button>
@@ -75,7 +77,7 @@ export function HeroSearch() {
       {/* The fact for the picked country. A new `key` on each change replays the fade-in. */}
       <p
         key={current.code}
-        className="border-t border-white/10 pt-sm text-small text-body-grey motion-safe:animate-rise"
+        className="border-t border-white/10 pt-sm text-small text-pretty text-body-grey motion-safe:animate-rise"
       >
         <span className="font-semibold text-headlight-white">{current.lead}</span> {current.fact}
       </p>

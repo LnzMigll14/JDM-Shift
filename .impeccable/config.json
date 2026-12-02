@@ -29,6 +29,24 @@
         ],
         "createdAt": "2026-11-30T09:27:54.581Z",
         "reason": "Claude: flagged text is 11-11.5px labels inside SVG diagrams (diagram guidance asks 11-13px); diagrams now keep a 980px minimum and scroll sideways on phones so labels never shrink below about 11px; page body text is 14-18px"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/brand-cheatsheet.html"
+        ],
+        "createdAt": "2026-12-02T09:50:12.429Z",
+        "reason": "Claude: page sets body background #0B0B0C; flagged text is #A6A6AD/#C9C9CE on it (8:1+); the publish skeleton adds <body>, so the static detector measures against white"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/brand-cheatsheet.html"
+        ],
+        "createdAt": "2026-12-02T09:50:38.632Z",
+        "reason": "Claude: flagged sections pad through their inner .wrap (64px padding-block) and .table wrappers pad through cells (12px 14px); no text touches a border"
       }
     ]
   }

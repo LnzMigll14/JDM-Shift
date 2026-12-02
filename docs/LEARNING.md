@@ -110,6 +110,38 @@ See: `Hero.tsx` (photo → gradients → content).
 ### Sharing code instead of copying it
 The focus style was copied into two files; it now lives once in `src/lib/ui.ts` and both import it. If the same string or logic appears twice, give it one home.
 
+`ui.ts` also holds the three class strings every section repeated:
+
+| Name | Classes | Use it for |
+|---|---|---|
+| `pageColumn` | `mx-auto w-full max-w-page px-md sm:px-lg` | The centred column of every section and the header |
+| `sectionY` | `py-xl md:py-section` | Space above and below a section |
+| `sectionTitle` | display font, expanded, uppercase, `text-headline`, `text-balance` | Every section `<h2>` |
+
+Combine them with a template string: ``className={`${pageColumn} ${sectionY} flex flex-col gap-10`}``.
+
+### Responsive layout: design for the phone first
+Tailwind classes with no prefix apply at **every** width; `sm:` / `md:` / `lg:` add changes from that width **up**. So write the phone version first, then add what changes on bigger screens.
+
+| Breakpoint | From | What changes on the home page |
+|---|---|---|
+| (none) | 0px | 20px side gutters, 56px section padding, everything in one column |
+| `sm:` | 640px | 32px gutters, 2-column cards and steps |
+| `md:` | 768px | 104px section padding, 2-column glossary |
+| `lg:` | 1024px | Desktop nav links, 4-column cards and steps, seller card side by side, glossary intro beside the list |
+
+Patterns used:
+- **Pick the breakpoint by the content, not the device.** The header's four links wrapped onto two lines at 800px, so the desktop nav now starts at `lg:` instead of `md:`.
+- **`grow sm:grow-0`**: a button that wraps under an input on phones fills the row there, and goes back to its own width when both fit (`HeroSearch.tsx`).
+- **`order-1` / `order-2`** change the visual order only; screen readers still follow the code order (`SellerCta.tsx`).
+- **`flex-1` + `mt-auto`**: pins the last row of a card to the bottom, so prices line up across cards even when a name wraps (`ListingCard.tsx`).
+
+### Type that sits well
+- **`text-balance`** on headings evens out the lines, so a heading never ends with one lonely word. It replaced the `<br />` in "Words you'll meet", which only looked right at one screen width.
+- **`text-pretty`** on paragraphs stops a single short word sitting alone on the last line.
+- **`items-baseline`** lines up text of different sizes on the same baseline (the "View all cars" link beside the big heading). `items-end` lines up the bottoms of their boxes instead, which looks slightly off.
+- **Line height**: uppercase headlines use 1.05, a little more than 1, because on phones they wrap to 3–5 lines.
+
 ### Accessibility basics used here
 | What | Why | Where |
 |---|---|---|
@@ -163,6 +195,10 @@ Other syntax used:
 | Two `<main>`s (page and Hero) | Confusing for screen readers | Pages own `<main>`, sections use `<section>` |
 | Misspelled file name (`desitnations.ts`) | Import can't find it | Check spelling; let the editor autocomplete imports |
 | Folder named `Home` | Works on Windows, breaks on Linux servers | Keep folder names lowercase |
+| `grid-max-w-page` (hyphen instead of space) | Card loses its grid and width; photo disappears | Classes are separated by spaces: `grid max-w-page` |
+| `gap-12px` | No gap at all | Tailwind's scale has no units: `gap-12` (48px) or `gap-[12px]` |
+| `text-garage-white` | Text keeps its old colour | The token is `headlight-white` (`garage-black` is the background) |
+| `<br />` to break a heading | Looks right at one width, odd at others | `text-balance` |
 
 ---
 
