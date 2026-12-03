@@ -28,3 +28,25 @@ export const sectionY = "py-xl md:py-section";
  */
 export const sectionTitle =
   "font-display font-stretch-125% font-extrabold text-headline uppercase text-balance";
+
+/** Smaller heading for blocks inside a page, like "The car" or "Auction sheet" on the car page. */
+export const blockTitle =
+  "font-display font-stretch-125% font-extrabold text-title uppercase text-balance";
+
+/** Ghost button: outline only, border brightens on hover. For secondary actions. */
+export const ghostButton = `inline-flex min-h-12 items-center justify-center rounded-button border border-ghost-edge px-5 font-semibold transition-[border-color,transform] ${quickTransition} hover:border-headlight-white active:scale-[0.97] ${focusRing}`;
+
+/** The one yellow button on a screen (One Plate Rule). */
+export const primaryButton = `inline-flex min-h-12 items-center justify-center rounded-button bg-kei-plate-yellow px-5 font-semibold text-garage-black transition-[background-color,transform] ${quickTransition} hover:bg-kei-plate-yellow-lit active:scale-[0.97] ${focusRing}`;
+
+/**
+ * Country pills (home hero, price panel, import guide). Use pillBase plus pillOn or pillOff:
+ *   className={`${pillBase} ${isOn ? pillOn : pillOff}`}
+ * active:scale gives a small press, the same feel as the buttons.
+ */
+export const pillBase = `inline-flex min-h-10 cursor-pointer items-center rounded-full border px-3.5 text-small transition-[background-color,color,border-color,transform] ${quickTransition} active:scale-[0.96] ${focusRing}`;
+export const pillOn = "border-headlight-white bg-headlight-white font-semibold text-garage-black";
+export const pillOff = "border-white/20 text-body-grey hover:border-headlight-white";
+
+/** Text inputs and selects (filter panel, age check). */
+export const field = `min-h-11 w-full rounded-field border border-field-edge bg-garage-black px-3 text-body ${focusRing}`;

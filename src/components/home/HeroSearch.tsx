@@ -8,12 +8,10 @@ import {
   getDestination,
   type Destination,
 } from "@/lib/destinations";
-import { focusRing, quickTransition } from "@/lib/ui";
+import { focusRing, pillBase, pillOff, pillOn, quickTransition } from "@/lib/ui";
 
-// Class strings live outside the component so they aren't rebuilt on every render.
-const pillBase = `min-h-10 cursor-pointer rounded-full border px-3.5 text-small transition-[background-color,color,border-color,transform] ${quickTransition} active:scale-[0.96] ${focusRing}`;
-const pillOn = "border-headlight-white bg-headlight-white font-semibold text-garage-black";
-const pillOff = "border-white/20 bg-garage-black/50 text-body-grey hover:border-headlight-white";
+// The shared pill, plus a dark see-through fill so unselected pills stay readable over the photo.
+const pillOffOnPhoto = `${pillOff} bg-garage-black/50`;
 
 /**
  * Search bar + "Shipping to" picker + the fact for the picked country.
@@ -67,7 +65,7 @@ export function HeroSearch() {
             aria-pressed={d.code === dest}
             aria-label={d.fullName}
             onClick={() => setDest(d.code)}
-            className={`${pillBase} ${d.code === dest ? pillOn : pillOff}`}
+            className={`${pillBase} ${d.code === dest ? pillOn : pillOffOnPhoto}`}
           >
             {d.name}
           </button>

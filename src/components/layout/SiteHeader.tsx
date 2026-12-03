@@ -8,9 +8,13 @@ import { focusRing, pageColumn, quickTransition } from "@/lib/ui";
 import { Logo } from "./Logo";
 
 // The main navigation. Add or reorder links here; both the desktop row and the phone menu loop over this list.
-const links = [
+// match: the path that counts as "this section" when it differs from href. The import link opens
+// the US guide, but it should light up on every country's guide (/import/uk, /import/au…).
+type NavLink = { href: string; label: string; match?: string };
+
+const links: NavLink[] = [
   { href: "/cars", label: "Browse cars" },
-  { href: "/import/us", label: "How importing works" },
+  { href: "/import/us", match: "/import", label: "How importing works" },
   { href: "/glossary", label: "JDM terms" },
   { href: "/sell", label: "Sell on JDM Shift" },
 ];
@@ -31,7 +35,10 @@ export function SiteHeader() {
 
   // Is this link the page we're on? (Also matches sub-pages like /cars/123.)
   // Defined once here, at the top of the component, so both menus can use it.
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (link: NavLink) => {
+    const base = link.match ?? link.href;
+    return pathname === base || pathname.startsWith(`${base}/`);
+  };
 
   // While the phone menu is open: close it with Escape, close it if the screen grows to desktop width,
   // and stop the page behind it from scrolling. The cleanup undoes all three when it closes.
@@ -73,9 +80,9 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              aria-current={isActive(link.href) ? "page" : undefined}
+              aria-current={isActive(link) ? "page" : undefined}
               className={`rounded-sm py-1.5 text-[15px] font-medium transition-colors ${quickTransition} hover:text-kei-plate-yellow ${
-                isActive(link.href) ? "text-kei-plate-yellow" : "text-body-grey"
+                isActive(link) ? "text-kei-plate-yellow" : "text-body-grey"
               } ${focusRing}`}
             >
               {link.label}
@@ -129,9 +136,9 @@ export function SiteHeader() {
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  aria-current={isActive(link.href) ? "page" : undefined}
+                  aria-current={isActive(link) ? "page" : undefined}
                   className={`flex min-h-12 items-center border-b border-hairline text-body font-medium ${
-                    isActive(link.href) ? "text-kei-plate-yellow" : "text-headlight-white"
+                    isActive(link) ? "text-kei-plate-yellow" : "text-headlight-white"
                   } ${focusRing}`}
                 >
                   {link.label}

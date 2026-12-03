@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans_JP } from "next/font/google";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import "@/styles/globals.css";
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-garage-black font-body text-headlight-white antialiased selection:bg-kei-plate-yellow selection:text-garage-black">
         <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

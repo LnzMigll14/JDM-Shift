@@ -1,32 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
+import { VerdictBadge } from "@/components/verdict/VerdictBadge";
+import { getDestination, type Destination } from "@/lib/destinations";
+import { getVerdict } from "@/lib/eligibility/verdict";
 import { formatKm, formatYen, listingTitle, type Listing } from "@/lib/sample-listings";
 import { focusRing } from "@/lib/ui";
 
 type ListingCardProps = {
   listing: Listing;
+  /** The buyer's country, for the badge. Defaults to the US (e.g. on the home page). */
+  destination?: Destination;
 };
 
 /**
  * One car in a grid: photo, spec line, name, mileage, price and the import badge.
  * The whole card is one link, so it's one tap target and one Tab stop.
  */
-export function ListingCard({ listing }: ListingCardProps) {
-  // TEMPORARY: a rough US-only check until the eligibility engine (src/lib/eligibility) exists.
-  // The US rule is 25 years from the build date, so a car becomes importable in yearBuilt + 25.
-  const usFrom = listing.yearBuilt + 25;
-  const canImport = new Date().getFullYear() >= usFrom;
+export function ListingCard({ listing, destination = getDestination(undefined) }: ListingCardProps) {
+  // Same verdict as the car page, so the card and the page never disagree.
+  const verdict = getVerdict(listing, destination);
+  const cover = listing.photos[0];
 
   return (
     <Link
-      href={`/cars/${listing.slug}`}
+      // ?to= carries the country over, so the car page opens on the same one.
+      href={`/cars/${listing.slug}?to=${destination.code}`}
       className={`group flex flex-col overflow-hidden rounded-card border border-hairline bg-panel transition-[transform,border-color] duration-200 ease-out-strong hover:-translate-y-0.5 hover:border-hover-edge ${focusRing}`}
     >
       {/* Photo well: a fixed 4:3 shape, so cards line up even before the images load. */}
       <div className="relative aspect-4/3 overflow-hidden bg-photo-well">
         <Image
-          src={listing.image}
-          alt={listing.imageAlt}
+          src={cover.src}
+          alt={cover.alt}
           fill
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]"
@@ -52,16 +57,11 @@ export function ListingCard({ listing }: ListingCardProps) {
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2.5 border-t border-hairline pt-3.5">
           <span className="text-title-sm font-semibold tabular-nums">{formatYen(listing.priceJpy)}</span>
-          {/* Solid yellow = can import now. Dashed = can import later (DESIGN.md › badges). */}
-          {canImport ? (
-            <span className="rounded-full bg-kei-plate-yellow px-2.5 py-1 text-caption font-semibold text-garage-black">
-              Can import · US
-            </span>
-          ) : (
-            <span className="rounded-full border border-dashed border-badge-dash px-2.5 py-1 text-caption font-semibold text-headlight-white">
-              US from {usFrom}
-            </span>
-          )}
+          {/* "Can import · UK". The "later" badge already names the country ("US from 2027"). */}
+          <VerdictBadge
+            verdict={verdict}
+            suffix={verdict.status === "later" ? undefined : destination.name}
+          />
         </div>
       </div>
     </Link>
